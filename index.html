@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakhira Out Petition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Oswald:wght@500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #080808;
+            --primary-red: #ff0000;
+            --dark-red: #b30000;
+            --text-white: #ffffff;
+            --text-gray: #a0a0a0;
+            --border-color: #222222;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Header */
+        .header {
+            margin-top: 40px;
+            margin-bottom: 25px;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.2rem;
+            letter-spacing: 8px;
+            color: #888888;
+        }
+
+        .header .out {
+            color: var(--primary-red);
+            margin-left: 8px;
+            letter-spacing: 10px;
+        }
+
+        /* Main Image Area */
+        .image-container {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            aspect-ratio: 4/5;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 110px; /* increased to prevent stamp overlapping text */
+        }
+
+        /* The red glow behind the image */
+        .image-container::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            right: 10%;
+            bottom: 10%;
+            background: rgba(255, 0, 0, 0.15);
+            filter: blur(50px);
+            z-index: 0;
+        }
+
+        .img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            /* Fade to black at bottom */
+            mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+        }
+
+        .main-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Recreating the grungy top stamp with CSS */
+        .stamp-top {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -10%) rotate(-8deg);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .stamp-box {
+            border: 6px solid #d00000;
+            padding: 5px 25px;
+            border-radius: 8px;
+            background: rgba(20, 0, 0, 0.2);
+            box-shadow: inset 0 0 10px rgba(255,0,0,0.3), 0 0 15px rgba(255,0,0,0.5);
+        }
+
+        .stamp-text {
+            font-family: 'Bebas Neue', cursive;
+            color: #ff0000;
+            font-size: 6.5rem;
+            letter-spacing: 2px;
+            line-height: 1;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+        }
+
+        .stamp-subtext {
+            font-family: 'Caveat', cursive;
+            color: #7a0000;
+            font-size: 3.5rem;
+            margin-top: -10px;
+            transform: rotate(-3deg);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+            font-weight: 700;
+        }
+
+        /* The glowing red box at the bottom */
+        .stamp-bottom {
+            position: absolute;
+            bottom: -70px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-5deg);
+            z-index: 10;
+            border: 5px solid var(--primary-red);
+            padding: 5px 20px;
+            box-shadow: 0 0 20px rgba(255,0,0,0.5), inset 0 0 15px rgba(255,0,0,0.4);
+        }
+
+        .stamp-bottom-text {
+            font-family: 'Bebas Neue', cursive;
+            color: #ff0000;
+            font-size: 6.5rem;
+            letter-spacing: 2px;
+            line-height: 1;
+            text-shadow: 0 0 15px #ff0000, 0 0 30px #ff0000;
+            opacity: 0.9;
+        }
+
+        /* Content Container */
+        .content {
+            width: 100%;
+            max-width: 600px;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Description */
+        .description-container {
+            width: 100%;
+            margin-bottom: 35px;
+            display: flex;
+        }
+
+        .description-line {
+            width: 4px;
+            background-color: var(--primary-red);
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .description {
+            font-style: italic;
+            color: #d0d0d0;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        /* Stats Card */
+        .stats-card {
+            width: 100%;
+            background-color: #121212;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .stats-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 15px;
+        }
+
+        .stat-left .number {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--text-white);
+        }
+
+        .stat-left .label {
+            font-size: 0.75rem;
+            color: #777;
+            letter-spacing: 1px;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        .stat-right {
+            text-align: right;
+        }
+
+        .stat-right .goal-number {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: var(--primary-red);
+            line-height: 1;
+        }
+
+        .stat-right .label {
+            font-size: 0.75rem;
+            color: #777;
+            letter-spacing: 1px;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 4px;
+            background-color: #2a2a2a;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--primary-red);
+            width: 0%; /* Set by JS */
+            transition: width 1s ease-in-out;
+            box-shadow: 0 0 10px rgba(255,0,0,0.5);
+        }
+
+        .progress-text {
+            text-align: right;
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        /* Action Button */
+        .action-btn {
+            width: 100%;
+            background-color: transparent;
+            border: 1px solid #5a0000;
+            color: var(--primary-red);
+            padding: 22px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+        }
+
+        .action-btn:hover:not(:disabled) {
+            background-color: rgba(255, 0, 0, 0.05);
+            border-color: var(--primary-red);
+        }
+        
+        .action-btn.signed {
+            background-color: rgba(15, 0, 0, 0.8);
+            border-color: #330000;
+            color: #880000;
+            cursor: default;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 40px;
+            width: 100%;
+            text-align: center;
+            padding-bottom: 50px;
+        }
+
+        .footer-links {
+            font-size: 0.85rem;
+            color: #555;
+            margin-bottom: 35px;
+        }
+
+        .divider-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .divider-line {
+            height: 1px;
+            background-color: #1a1a1a;
+            flex-grow: 1;
+            max-width: 120px;
+        }
+
+        .divider-text {
+            font-family: 'Bebas Neue', cursive;
+            color: #333;
+            letter-spacing: 5px;
+            margin: 0 20px;
+            font-size: 1rem;
+        }
+
+        .credits {
+            font-size: 0.75rem;
+            color: #444;
+        }
+
+        .credits span {
+            color: var(--primary-red);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        B A K H I R A            <span class="out">O U T</span>
+    </div>
+
+    <!-- The user can replace the src with their exact merged poster image -->
+    <div class="image-container">
+        <div class="img-wrapper">
+            <img src="./bakhira.jpeg" class="main-img" alt="Bakhira">
+        </div>
+        
+        <!-- Recreating the top stamp -->
+        <div class="stamp-top">
+            <div class="stamp-box">
+                <div class="stamp-text">FUERA</div>
+            </div>
+            <div class="stamp-subtext">Bakhira Out</div>
+        </div>
+
+        <!-- The glowing box at the bottom -->
+        <div class="stamp-bottom">
+            <div class="stamp-bottom-text">FUERA</div>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="description-container">
+            <div class="description-line"></div>
+            <p class="description">
+                Drari dyal discord, Make your voice heard. If you believe change is needed, don't stay silent — sign this petition and stand for what you think is best for the future.
+            </p>
+        </div>
+
+        <div class="stats-card">
+            <div class="stats-top">
+                <div class="stat-left">
+                    <div class="number" id="sig-count">...</div>
+                    <div class="label">PEOPLE SIGNED</div>
+                </div>
+                <div class="stat-right">
+                    <div class="goal-number" id="sig-goal">...</div>
+                    <div class="label">GOAL</div>
+                </div>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="progress-text" id="progress-text">...% of goal</div>
+        </div>
+
+        <button class="action-btn" id="sign-btn">SIGN PETITION</button>
+
+        <div class="footer">
+            <div class="footer-links">
+                No account needed · Share to grow the movement
+            </div>
+            <div class="divider-container">
+                <div class="divider-line"></div>
+                <div class="divider-text">BAKHIRA</div>
+                <div class="divider-line"></div>
+            </div>
+            <div class="credits">
+                created by <span>houssssssam</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = '/api';
+        let currentSigs = 0;
+        let goalSigs = 0;
+
+        const countEl = document.getElementById('sig-count');
+        const goalEl = document.getElementById('sig-goal');
+        const barEl = document.getElementById('progress-bar');
+        const progressTextEl = document.getElementById('progress-text');
+        const signBtn = document.getElementById('sign-btn');
+
+        const HAS_SIGNED_KEY = 'mbappe_out_signed';
+        
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        function updateUI(stats) {
+            currentSigs = stats.signatures;
+            goalSigs = stats.goal;
+
+            countEl.textContent = formatNumber(currentSigs);
+            goalEl.textContent = formatNumber(goalSigs);
+
+            let percent = (currentSigs / goalSigs) * 100;
+            if (percent > 100) percent = 100;
+            
+            barEl.style.width = percent.toFixed(2) + '%';
+            
+            const displayPercent = (currentSigs / goalSigs) * 100;
+            progressTextEl.textContent = (displayPercent > 100 ? 100.00 : displayPercent).toFixed(2) + '% of goal';
+        }
+
+        function checkSignedState() {
+            if (localStorage.getItem(HAS_SIGNED_KEY)) {
+                signBtn.textContent = "YOU'VE ALREADY SIGNED";
+                signBtn.classList.add('signed');
+                signBtn.disabled = true;
+            }
+        }
+
+        async function fetchStats() {
+            try {
+                const res = await fetch(`${API_URL}/stats`);
+                if (res.ok) {
+                    const data = await res.json();
+                    updateUI(data);
+                }
+            } catch (err) {
+                console.error('Failed to fetch stats', err);
+                updateUI({ signatures: 0, goal: 10000 });
+            }
+        }
+
+        async function handleSign() {
+            if (localStorage.getItem(HAS_SIGNED_KEY)) return;
+
+            currentSigs++;
+            updateUI({ signatures: currentSigs, goal: goalSigs });
+            
+            localStorage.setItem(HAS_SIGNED_KEY, 'true');
+            checkSignedState();
+
+            try {
+                const res = await fetch(`${API_URL}/sign`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    updateUI(data); 
+                }
+            } catch (err) {
+                console.error('Failed to submit signature', err);
+            }
+        }
+
+        signBtn.addEventListener('click', handleSign);
+        checkSignedState();
+        fetchStats();
+    </script>
+</body>
+</html>
